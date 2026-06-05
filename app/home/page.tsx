@@ -1,4 +1,7 @@
+"use client";
+
 import Navbar from "@/components/Navbar";
+import { motion, type Variants } from "framer-motion";
 import Link from "next/link";
 
 const stats = [
@@ -48,14 +51,69 @@ const skills = [
   "Flutter",
 ];
 
+const viewport = { once: true, amount: 0.24 };
+
+const staggerContainer: Variants = {
+  hidden: {},
+  show: {
+    transition: {
+      staggerChildren: 0.12,
+      delayChildren: 0.08,
+    },
+  },
+};
+
+const fadeUp: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 28,
+  },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.65,
+      ease: "easeOut",
+    },
+  },
+};
+
+function AnimatedSection({
+  children,
+  className,
+}: Readonly<{
+  children: React.ReactNode;
+  className: string;
+}>) {
+  return (
+    <motion.section
+      className={className}
+      initial="hidden"
+      variants={staggerContainer}
+      viewport={viewport}
+      whileInView="show"
+    >
+      {children}
+    </motion.section>
+  );
+}
+
 export default function Home() {
   return (
     <main className="min-h-screen bg-[#0d1117] font-[Arial,Helvetica,sans-serif] text-white">
       <Navbar />
 
-      <section className="py-20">
-        <div className="mx-auto grid w-[90%] max-w-[1300px] grid-cols-2 items-center gap-[50px] max-[900px]:grid-cols-1">
-          <div>
+      <motion.section
+        animate="show"
+        className="py-20"
+        initial="hidden"
+        variants={staggerContainer}
+      >
+        <motion.div
+          className="mx-auto grid w-[90%] max-w-[1300px] grid-cols-2 items-center gap-[50px] max-[900px]:grid-cols-1"
+          variants={staggerContainer}
+        >
+          <motion.div variants={fadeUp}>
             <h1 className="mb-5 text-[60px] font-bold leading-none max-[900px]:text-[40px]">
               Building Products, Not Just Code.
             </h1>
@@ -80,41 +138,57 @@ export default function Home() {
                 Contact Me
               </Link>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="rounded-xl border border-[#30363d] bg-[#161b22] p-5">
+          <motion.div
+            className="rounded-xl border border-[#30363d] bg-[#161b22] p-5"
+            variants={fadeUp}
+          >
             <div className="flex h-[300px] items-center justify-center rounded-lg bg-[#0d1117] text-[#8b949e]">
               Project Showcase Preview
             </div>
-          </div>
-        </div>
-      </section>
+          </motion.div>
+        </motion.div>
+      </motion.section>
 
-      <section className="py-[50px]">
+      <AnimatedSection className="py-[50px]">
         <div className="mx-auto w-[90%] max-w-[1300px]">
-          <div className="grid grid-cols-4 gap-5 max-[900px]:grid-cols-1">
+          <motion.div
+            className="grid grid-cols-4 gap-5 max-[900px]:grid-cols-1"
+            variants={staggerContainer}
+          >
             {stats.map((stat) => (
-              <div
+              <motion.div
                 className="rounded-xl border border-[#30363d] bg-[#161b22] p-[25px]"
                 key={stat.label}
+                variants={fadeUp}
               >
                 <h2 className="mb-2.5 text-2xl font-bold">{stat.value}</h2>
                 <p>{stat.label}</p>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </AnimatedSection>
 
-      <section className="py-20">
+      <AnimatedSection className="py-20">
         <div className="mx-auto w-[90%] max-w-[1300px]">
-          <h2 className="mb-[25px] text-[32px] font-bold">Featured Outputs</h2>
+          <motion.h2
+            className="mb-[25px] text-[32px] font-bold"
+            variants={fadeUp}
+          >
+            Featured Outputs
+          </motion.h2>
 
-          <div className="grid grid-cols-2 gap-[25px] max-[900px]:grid-cols-1">
+          <motion.div
+            className="grid grid-cols-2 gap-[25px] max-[900px]:grid-cols-1"
+            variants={staggerContainer}
+          >
             {projects.map((project) => (
-              <div
+              <motion.div
                 className="overflow-hidden rounded-xl border border-[#30363d] bg-[#161b22]"
                 key={project.title}
+                variants={fadeUp}
               >
                 <div className="flex h-[250px] items-center justify-center bg-[#21262d] text-[#8b949e]">
                   Screenshot / Video
@@ -125,23 +199,30 @@ export default function Home() {
                     {project.description}
                   </p>
                 </div>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </AnimatedSection>
 
-      <section className="py-20">
+      <AnimatedSection className="py-20">
         <div className="mx-auto w-[90%] max-w-[1300px]">
-          <h2 className="mb-[25px] text-[32px] font-bold">
+          <motion.h2
+            className="mb-[25px] text-[32px] font-bold"
+            variants={fadeUp}
+          >
             Repository Showcase
-          </h2>
+          </motion.h2>
 
-          <div className="grid grid-cols-2 gap-5 max-[900px]:grid-cols-1">
+          <motion.div
+            className="grid grid-cols-2 gap-5 max-[900px]:grid-cols-1"
+            variants={staggerContainer}
+          >
             {repositories.map((repo) => (
-              <div
+              <motion.div
                 className="rounded-xl border border-[#30363d] bg-[#161b22] p-5"
                 key={repo.name}
+                variants={fadeUp}
               >
                 <div className="mb-2.5 flex justify-between">
                   <span className="font-bold text-[#58a6ff]">{repo.name}</span>
@@ -162,55 +243,80 @@ export default function Home() {
                     </span>
                   ))}
                 </div>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </AnimatedSection>
 
-      <section className="py-20">
+      <AnimatedSection className="py-20">
         <div className="mx-auto w-[90%] max-w-[1300px]">
-          <h2 className="mb-[25px] text-[32px] font-bold">Skills</h2>
+          <motion.h2
+            className="mb-[25px] text-[32px] font-bold"
+            variants={fadeUp}
+          >
+            Skills
+          </motion.h2>
 
-          <div className="grid grid-cols-4 gap-5 max-[900px]:grid-cols-1">
+          <motion.div
+            className="grid grid-cols-4 gap-5 max-[900px]:grid-cols-1"
+            variants={staggerContainer}
+          >
             {skills.map((skill) => (
-              <div
+              <motion.div
                 className="rounded-xl border border-[#30363d] bg-[#161b22] p-5"
                 key={skill}
+                variants={fadeUp}
               >
                 {skill}
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </AnimatedSection>
 
-      <section className="py-20">
+      <AnimatedSection className="py-20">
         <div className="mx-auto w-[90%] max-w-[1300px]">
-          <h2 className="mb-[25px] text-[32px] font-bold">About</h2>
+          <motion.h2
+            className="mb-[25px] text-[32px] font-bold"
+            variants={fadeUp}
+          >
+            About
+          </motion.h2>
 
-          <div className="rounded-xl border border-[#30363d] bg-[#161b22] p-[30px]">
+          <motion.div
+            className="rounded-xl border border-[#30363d] bg-[#161b22] p-[30px]"
+            variants={fadeUp}
+          >
             <p className="leading-[1.8] text-[#8b949e]">
               I am James Ricarte, a developer and multimedia creator passionate
               about building products that combine technology, design, and
               storytelling. My work ranges from web applications and mobile
               development to filmmaking, editing, and startup concepts.
             </p>
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </AnimatedSection>
 
-      <section className="py-20">
+      <AnimatedSection className="py-20">
         <div className="mx-auto w-[90%] max-w-[1300px]">
-          <h2 className="mb-[25px] text-[32px] font-bold">Contact</h2>
+          <motion.h2
+            className="mb-[25px] text-[32px] font-bold"
+            variants={fadeUp}
+          >
+            Contact
+          </motion.h2>
 
-          <div className="rounded-xl border border-[#30363d] bg-[#161b22] p-[30px]">
+          <motion.div
+            className="rounded-xl border border-[#30363d] bg-[#161b22] p-[30px]"
+            variants={fadeUp}
+          >
             <p>Email: your@email.com</p>
             <p>GitHub: github.com/yourname</p>
             <p>LinkedIn: linkedin.com/in/yourname</p>
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </AnimatedSection>
 
       <footer className="mt-[50px] border-t border-[#30363d] py-10 text-center text-[#8b949e]">
         © 2026 James Ricarte

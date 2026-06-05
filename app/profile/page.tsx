@@ -1,4 +1,7 @@
+"use client";
+
 import Navbar from "@/components/Navbar";
+import { motion, type Variants } from "framer-motion";
 
 const stats = [
   {
@@ -52,7 +55,8 @@ const domains = [
   {
     preview: "Software",
     title: "Development",
-    description: "Web applications, mobile apps, systems, and digital products.",
+    description:
+      "Web applications, mobile apps, systems, and digital products.",
   },
   {
     preview: "Multimedia",
@@ -100,15 +104,73 @@ const nowItems = [
   },
 ];
 
+const viewport = { once: true, amount: 0.24 };
+
+const staggerContainer: Variants = {
+  hidden: {},
+  show: {
+    transition: {
+      staggerChildren: 0.12,
+      delayChildren: 0.08,
+    },
+  },
+};
+
+const fadeUp: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 28,
+  },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.65,
+      ease: "easeOut",
+    },
+  },
+};
+
+function AnimatedSection({
+  children,
+  className,
+}: Readonly<{
+  children: React.ReactNode;
+  className: string;
+}>) {
+  return (
+    <motion.section
+      className={className}
+      initial="hidden"
+      variants={staggerContainer}
+      viewport={viewport}
+      whileInView="show"
+    >
+      {children}
+    </motion.section>
+  );
+}
+
 export default function AboutPage() {
   return (
     <main className="min-h-screen bg-[#0d1117] font-[Arial,Helvetica,sans-serif] text-white">
       <Navbar />
 
-      <section className="py-[70px]">
+      <motion.section
+        animate="show"
+        className="py-[70px]"
+        initial="hidden"
+        variants={staggerContainer}
+      >
         <div className="mx-auto w-[90%] max-w-[1400px]">
-          <div className="grid grid-cols-[320px_1fr] items-start gap-10 max-[1000px]:grid-cols-1">
-            <div className="rounded-[14px] border border-[#30363d] bg-[#161b22] p-[25px]">
+          <motion.div
+            className="grid grid-cols-[320px_1fr] items-start gap-10 max-[1000px]:grid-cols-1"
+            variants={staggerContainer}
+          >
+            <motion.div
+              className="rounded-[14px] border border-[#30363d] bg-[#161b22] p-[25px]"
+              variants={fadeUp}
+            >
               <div className="mb-5 flex h-[300px] items-center justify-center rounded-xl bg-[#21262d] text-[#8b949e]">
                 Profile Image
               </div>
@@ -125,10 +187,16 @@ export default function AboutPage() {
                 Building products at the intersection of software, design,
                 storytelling, and entrepreneurship.
               </p>
-            </div>
+            </motion.div>
 
-            <div className="flex flex-col gap-[25px]">
-              <div className="rounded-[14px] border border-[#30363d] bg-[#161b22] p-[30px]">
+            <motion.div
+              className="flex flex-col gap-[25px]"
+              variants={staggerContainer}
+            >
+              <motion.div
+                className="rounded-[14px] border border-[#30363d] bg-[#161b22] p-[30px]"
+                variants={fadeUp}
+              >
                 <h2 className="mb-[15px] text-2xl font-bold">Profile</h2>
 
                 <p className="leading-[1.9] text-[#8b949e]">
@@ -138,9 +206,12 @@ export default function AboutPage() {
                   than focusing on a single discipline, I enjoy combining
                   technical and creative skills to build complete solutions.
                 </p>
-              </div>
+              </motion.div>
 
-              <div className="rounded-[14px] border border-[#30363d] bg-[#161b22] p-[30px]">
+              <motion.div
+                className="rounded-[14px] border border-[#30363d] bg-[#161b22] p-[30px]"
+                variants={fadeUp}
+              >
                 <h2 className="mb-[15px] text-2xl font-bold">Why I Build</h2>
 
                 <p className="leading-[1.9] text-[#8b949e]">
@@ -149,39 +220,54 @@ export default function AboutPage() {
                   project, the challenge of creating something from nothing is
                   what drives me.
                 </p>
-              </div>
-            </div>
-          </div>
+              </motion.div>
+            </motion.div>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
 
-      <section className="pb-20">
+      <AnimatedSection className="pb-20">
         <div className="mx-auto w-[90%] max-w-[1400px]">
-          <h2 className="mb-[25px] text-[32px] font-bold">
+          <motion.h2
+            className="mb-[25px] text-[32px] font-bold"
+            variants={fadeUp}
+          >
             Workspace Snapshot
-          </h2>
+          </motion.h2>
 
-          <div className="grid grid-cols-4 gap-5 max-[1000px]:grid-cols-1">
+          <motion.div
+            className="grid grid-cols-4 gap-5 max-[1000px]:grid-cols-1"
+            variants={staggerContainer}
+          >
             {stats.map((stat) => (
-              <div
+              <motion.div
                 className="rounded-xl border border-[#30363d] bg-[#161b22] p-[25px]"
                 key={stat.title}
+                variants={fadeUp}
               >
                 <h2 className="mb-2.5 text-2xl font-bold">{stat.title}</h2>
                 <p className="text-[#8b949e]">{stat.description}</p>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </AnimatedSection>
 
-      <section className="pb-20">
+      <AnimatedSection className="pb-20">
         <div className="mx-auto w-[90%] max-w-[1400px]">
-          <h2 className="mb-[25px] text-[32px] font-bold">Journey</h2>
+          <motion.h2
+            className="mb-[25px] text-[32px] font-bold"
+            variants={fadeUp}
+          >
+            Journey
+          </motion.h2>
 
-          <div className="rounded-xl border border-[#30363d] bg-[#161b22] p-[30px]">
+          <motion.div
+            className="rounded-xl border border-[#30363d] bg-[#161b22] p-[30px]"
+            variants={staggerContainer}
+          >
             {journeyGroups.map((group) => (
-              <div key={group.label}>
+              <motion.div key={group.label} variants={fadeUp}>
                 <div className="mb-[15px] text-2xl text-[#58a6ff]">
                   {group.label}
                 </div>
@@ -195,21 +281,30 @@ export default function AboutPage() {
                     <p className="text-[#8b949e]">{event.description}</p>
                   </div>
                 ))}
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </AnimatedSection>
 
-      <section className="pb-20">
+      <AnimatedSection className="pb-20">
         <div className="mx-auto w-[90%] max-w-[1400px]">
-          <h2 className="mb-[25px] text-[32px] font-bold">Domains</h2>
+          <motion.h2
+            className="mb-[25px] text-[32px] font-bold"
+            variants={fadeUp}
+          >
+            Domains
+          </motion.h2>
 
-          <div className="grid grid-cols-3 gap-5 max-[1000px]:grid-cols-1">
+          <motion.div
+            className="grid grid-cols-3 gap-5 max-[1000px]:grid-cols-1"
+            variants={staggerContainer}
+          >
             {domains.map((domain) => (
-              <div
+              <motion.div
                 className="overflow-hidden rounded-xl border border-[#30363d] bg-[#161b22]"
                 key={domain.title}
+                variants={fadeUp}
               >
                 <div className="flex h-[220px] items-center justify-center bg-[#21262d] text-[#8b949e]">
                   {domain.preview}
@@ -221,35 +316,47 @@ export default function AboutPage() {
                     {domain.description}
                   </p>
                 </div>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </AnimatedSection>
 
-      <section className="pb-20">
+      <AnimatedSection className="pb-20">
         <div className="mx-auto w-[90%] max-w-[1400px]">
-          <h2 className="mb-[25px] text-[32px] font-bold">Principles</h2>
+          <motion.h2
+            className="mb-[25px] text-[32px] font-bold"
+            variants={fadeUp}
+          >
+            Principles
+          </motion.h2>
 
-          <div className="grid grid-cols-4 gap-5 max-[1000px]:grid-cols-1">
+          <motion.div
+            className="grid grid-cols-4 gap-5 max-[1000px]:grid-cols-1"
+            variants={staggerContainer}
+          >
             {principles.map((principle) => (
-              <div
+              <motion.div
                 className="rounded-xl border border-[#30363d] bg-[#161b22] p-[25px]"
                 key={principle.title}
+                variants={fadeUp}
               >
                 <h3 className="mb-3 text-xl font-bold">{principle.title}</h3>
                 <p className="leading-[1.8] text-[#8b949e]">
                   {principle.description}
                 </p>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </AnimatedSection>
 
-      <section className="pb-20">
+      <AnimatedSection className="pb-20">
         <div className="mx-auto w-[90%] max-w-[1400px]">
-          <div className="rounded-xl border border-[#30363d] bg-[#161b22] p-10">
+          <motion.div
+            className="rounded-xl border border-[#30363d] bg-[#161b22] p-10"
+            variants={fadeUp}
+          >
             <h2 className="mb-[15px] text-2xl font-bold">Current Mission</h2>
 
             <p className="leading-[2] text-[#8b949e]">
@@ -258,29 +365,38 @@ export default function AboutPage() {
               products. My focus is on learning, building, and continuously
               expanding the range of problems I can solve.
             </p>
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </AnimatedSection>
 
-      <section className="pb-20">
+      <AnimatedSection className="pb-20">
         <div className="mx-auto w-[90%] max-w-[1400px]">
-          <h2 className="mb-[25px] text-[32px] font-bold">Now</h2>
+          <motion.h2
+            className="mb-[25px] text-[32px] font-bold"
+            variants={fadeUp}
+          >
+            Now
+          </motion.h2>
 
-          <div className="grid grid-cols-3 gap-5 max-[1000px]:grid-cols-1">
+          <motion.div
+            className="grid grid-cols-3 gap-5 max-[1000px]:grid-cols-1"
+            variants={staggerContainer}
+          >
             {nowItems.map((item) => (
-              <div
+              <motion.div
                 className="rounded-xl border border-[#30363d] bg-[#161b22] p-[25px]"
                 key={item.title}
+                variants={fadeUp}
               >
                 <h3 className="mb-3 text-xl font-bold">{item.title}</h3>
                 <p className="leading-[1.8] text-[#8b949e]">
                   {item.description}
                 </p>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </AnimatedSection>
 
       <footer className="border-t border-[#30363d] py-10 text-center text-[#8b949e]">
         © 2026 James Ricarte
